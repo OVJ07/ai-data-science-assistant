@@ -316,3 +316,25 @@ class TestModelComparator:
             rag_search_config=config,
         )
         assert isinstance(result.metric_differences, dict)
+
+
+class TestEvaluationMetrics:
+    def test_roc_auc_matches_balanced_accuracy_only_for_crisp_binary_probs(self):
+        """Regression test: pure-leaf trees emit 0/1 probabilities where ROC-AUC == balanced_accuracy."""
+        from src.ml.evaluation import evaluate_classification
+
+        y_true = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+        y_pred = np.array([0, 0, 1, 0, 1, 1, 0, 1])
+
+        # Crisp {0.0, 1.0} probabilities (like an unpruned Decision Tree with pure leaves)
+        crisp_proba = np.column_stack([1 - y_pred, y_pred]).astype(float)
+        crisp_metrics = evaluate_classification(y_true, y_pred, crisp_proba, is_binary=True)
+        assert crisp_metrics["balanced_accuracy"] == pytest.approx(crisp_metrics["roc_auc"])
+
+        # Continuous probabilities should produce distinct ROC-AUC vs balanced_accuracy
+        cont_proba = np.array([
+            [0.9, 0.1], [0.8, 0.2], [0.4, 0.6], [0.7, 0.3],
+            [0.2, 0.8], [0.1, 0.9], [0.45, 0.55], [0.3, 0.7],
+        ])
+        cont_metrics = evaluate_classification(y_true, y_pred, cont_proba, is_binary=True)
+        assert cont_metrics["roc_auc"] != pytest.approx(cont_metrics["balanced_accuracy"])

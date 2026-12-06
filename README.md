@@ -231,8 +231,10 @@ ai-data-science-assistant/
 
 | Dataset | Problem Characteristic | Baseline Model | RAG-Guided Model | Empirical Gain |
 | :--- | :--- | :--- | :--- | :--- |
-| **Bank Marketing** (`45,211` rows) | Severe Class Imbalance (11.7% positive) | Balanced Acc: `0.7015`<br>ROC-AUC: `0.7015` | Balanced Acc: **`0.8326`**<br>ROC-AUC: **`0.8653`** | **+13.1 pp** Balanced Accuracy<br>**+16.4 pp** ROC-AUC via `class_weight='balanced'` |
-| **Adult Census** (`32,561` rows) | High-Cardinality Categoricals | Accuracy: `0.8140` | Accuracy: **`0.8548`** | **+4.1 pp** Accuracy via top-15 frequency capping & criterion tuning |
+| **Bank Marketing** (`45,211` rows) | Severe Class Imbalance (11.7% positive) | Balanced Acc: `0.7015`<br>ROC-AUC: `0.7015`* | Balanced Acc: **`0.8396`**<br>ROC-AUC: **`0.8778`** | **+13.8 pp** Balanced Accuracy<br>**+17.6 pp** ROC-AUC via `class_weight='balanced'` |
+| **Adult Census** (`32,561` rows) | High-Cardinality Categoricals | Accuracy: `0.8541`<br>ROC-AUC: `0.8852` | Accuracy: **`0.8543`**<br>ROC-AUC: **`0.8921`** | **+0.02 pp** Accuracy<br>**+0.69 pp** ROC-AUC via top-15 OHE & leaf tuning |
+
+*\*Note: On Bank Marketing, the baseline Decision Tree selected `max_depth=None, min_samples_leaf=1`, producing pure leaves with `{0.0, 1.0}` probabilities; for binary `{0, 1}` scores, ROC-AUC mathematically equals `(TPR + TNR) / 2 = Balanced Accuracy`.*
 
 ---
 
