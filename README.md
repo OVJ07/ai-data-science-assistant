@@ -3,7 +3,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-FF4B4B.svg)](https://streamlit.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 193 Passed](https://img.shields.io/badge/Tests-193%20Passed-brightgreen.svg)]()
+[![Tests](https://github.com/OVJ07/ai-data-science-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/OVJ07/ai-data-science-assistant/actions/workflows/tests.yml)
 
 > **An Intelligent RAG-Guided AutoML & Explainable AI (XAI) Assistant**  
 > Bridges Machine Learning domain knowledge, automated dataset profiling, multi-strategy RAG, and rigorous model interpretability into a cohesive, interactive platform.
