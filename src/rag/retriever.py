@@ -6,9 +6,8 @@ No external vector databases or paid APIs required.
 """
 
 import logging
-import os
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 

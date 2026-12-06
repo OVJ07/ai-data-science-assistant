@@ -169,7 +169,6 @@ class XAIExplainer:
             return self._fallback_global_importance(result)
 
         try:
-            import shap
 
             X_eval = self._transformed_X_train
             if X_sample is not None:
@@ -199,7 +198,7 @@ class XAIExplainer:
                 feat_names = [f"feature_{i}" for i in range(len(mean_abs_shap))]
 
             result.global_importance = {
-                f: float(v) for f, v in zip(feat_names, mean_abs_shap)
+                f: float(v) for f, v in zip(feat_names, mean_abs_shap, strict=False)
             }
             result.global_importance_df = pd.DataFrame({
                 "feature": feat_names,
@@ -285,7 +284,7 @@ class XAIExplainer:
                 if len(local_vals) != len(feat_names):
                     feat_names = [f"feature_{i}" for i in range(len(local_vals))]
 
-                result.local_shap = {f: float(v) for f, v in zip(feat_names, local_vals)}
+                result.local_shap = {f: float(v) for f, v in zip(feat_names, local_vals, strict=False)}
 
                 # Base value
                 try:
@@ -463,7 +462,7 @@ class XAIExplainer:
                 feat_names = [f"feature_{i}" for i in range(len(importances))]
 
             result.global_importance = {
-                f: float(v) for f, v in zip(feat_names, importances)
+                f: float(v) for f, v in zip(feat_names, importances, strict=False)
             }
             result.global_importance_df = pd.DataFrame({
                 "feature": feat_names,

@@ -5,13 +5,10 @@ Generates a downloadable HTML report from actual execution results.
 No hardcoded values — all content comes from the session state.
 """
 
-import base64
 import datetime
 import html
-import json
 import logging
-from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
 
 logger = logging.getLogger(__name__)
 

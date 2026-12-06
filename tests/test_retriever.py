@@ -1,7 +1,5 @@
 """tests/test_retriever.py — Tests for TF-IDF RAG retrieval system."""
 
-import pytest
-from pathlib import Path
 
 from src.rag.retriever import KnowledgeRetriever, RetrievedDocument
 

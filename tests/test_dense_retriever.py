@@ -5,11 +5,10 @@ Unit tests for OllamaDenseRetriever.
 Ollama responses are fully mocked — no running LLM required.
 """
 
-import hashlib
 import numpy as np
 import pytest
 from pathlib import Path
-from unittest.mock import MagicMock, patch, call
+from unittest.mock import MagicMock, patch
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -88,7 +87,6 @@ class TestBuildIndex:
         assert retriever.is_built
 
     def test_build_index_not_built_when_ollama_down(self, retriever):
-        from src.rag.dense_retriever import OllamaUnavailableError
         import requests
         with patch("requests.post", side_effect=requests.exceptions.ConnectionError("refused")):
             info = retriever.build_index()
@@ -122,13 +120,13 @@ class TestBuildIndex:
         empty_kb = tmp_path / "empty_kb"
         empty_kb.mkdir()
         r = OllamaDenseRetriever(kb_dir=empty_kb, cache_dir=cache_dir)
-        info = r.build_index()
+        r.build_index()
         assert not r.is_built
 
     def test_build_index_nonexistent_kb(self, tmp_path, cache_dir):
         from src.rag.dense_retriever import OllamaDenseRetriever
         r = OllamaDenseRetriever(kb_dir=tmp_path / "no_such_dir", cache_dir=cache_dir)
-        info = r.build_index()
+        r.build_index()
         assert not r.is_built
 
     def test_embedding_dim_stored(self, retriever):

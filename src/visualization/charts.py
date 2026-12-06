@@ -6,7 +6,7 @@ All charts use actual data — no hardcoded/example values.
 """
 
 import logging
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -120,7 +120,6 @@ def plot_confusion_matrix(
     class_names: Optional[List[str]] = None,
 ) -> go.Figure:
     """Annotated confusion matrix heatmap."""
-    import numpy as np
     cm_arr = np.array(cm)
     labels = class_names or [str(i) for i in range(len(cm_arr))]
     fig = px.imshow(
@@ -198,8 +197,8 @@ def plot_cv_results(
     title: str = "Cross-Validation Results",
 ) -> go.Figure:
     """Box plot or scatter of CV scores across configurations."""
-    mean_key = f"mean_test_score"
-    std_key = f"std_test_score"
+    mean_key = "mean_test_score"
+    std_key = "std_test_score"
 
     if mean_key not in cv_results:
         return go.Figure()
@@ -239,12 +238,12 @@ def plot_comparison_bar(
     r_vals = [rag_metrics.get(k) for k in keys]
 
     # Filter out None
-    valid = [(k, b, r) for k, b, r in zip(keys, b_vals, r_vals)
+    valid = [(k, b, r) for k, b, r in zip(keys, b_vals, r_vals, strict=False)
              if b is not None and r is not None]
     if not valid:
         return go.Figure()
 
-    keys_v, b_vals_v, r_vals_v = zip(*valid)
+    keys_v, b_vals_v, r_vals_v = zip(*valid, strict=False)
 
     fig = go.Figure(data=[
         go.Bar(name="Baseline", x=list(keys_v), y=list(b_vals_v),

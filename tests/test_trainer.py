@@ -1,11 +1,10 @@
 """tests/test_trainer.py — Tests for ML pipeline training and comparison."""
 
 import numpy as np
-import pandas as pd
 import pytest
 
 from src.data.profiler import DatasetProfiler
-from src.ml.trainer import ModelTrainer, TrainingResult
+from src.ml.trainer import ModelTrainer
 from src.ml.baseline import BaselineStrategy
 from src.ml.comparison import ModelComparator
 from src.rag.recommendation import SearchSpaceConfig

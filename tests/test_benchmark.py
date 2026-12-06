@@ -5,9 +5,6 @@ Tests for the retrieval benchmark module.
 All retriever calls are mocked so this runs without Ollama.
 """
 
-import pytest
-from pathlib import Path
-from typing import Dict, List, Set
 from unittest.mock import MagicMock, patch
 
 
@@ -298,7 +295,7 @@ class TestDenseBenchmark:
 
 class TestCompareReports:
     def test_compare_reports_returns_string(self):
-        from src.rag.benchmark import RetrievalBenchmark, BenchmarkReport, compare_reports
+        from src.rag.benchmark import BenchmarkReport, compare_reports
         r1 = BenchmarkReport(
             strategy_name="tfidf", n_queries=12, n_queries_with_relevant=12,
             mean_precision_at_5=0.4, mean_recall_at_5=0.5, mrr=0.6,

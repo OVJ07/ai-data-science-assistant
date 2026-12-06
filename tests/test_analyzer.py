@@ -1,13 +1,11 @@
 """tests/test_analyzer.py — Tests for dataset loading, profiling, and analysis."""
 
-import numpy as np
 import pandas as pd
 import pytest
 
 from src.data.profiler import DatasetProfiler
 from src.data.analyzer import DatasetAnalyzer
 from src.data.loader import DataLoader
-import io
 
 
 class TestDatasetProfiler:

@@ -6,7 +6,7 @@ Supports classification and regression, including auto-selection logic.
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from sklearn.base import BaseEstimator
 from sklearn.ensemble import (

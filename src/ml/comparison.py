@@ -11,7 +11,6 @@ between baseline and RAG-guided runs.
 
 import datetime
 import logging
-import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
@@ -23,7 +22,6 @@ from src.ml.baseline import BaselineStrategy
 from src.ml.diagnostics import (
     DatasetFingerprint,
     compute_config_hash,
-    compute_prediction_agreement,
     compute_prediction_hash,
 )
 from src.ml.trainer import ModelTrainer, TrainingResult

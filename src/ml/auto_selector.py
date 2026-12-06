@@ -15,7 +15,7 @@ Design principles:
 import logging
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -25,7 +25,6 @@ from sklearn.pipeline import Pipeline
 from config.settings import CV_FOLDS, RANDOM_STATE
 from src.data.profiler import DatasetProfile
 from src.ml.model_factory import (
-    BASELINE_GRIDS,
     ModelFactory,
     REQUIRES_SCALING,
 )
@@ -102,7 +101,7 @@ def _eligible_models(profile: DatasetProfile) -> List[Tuple[str, Optional[str]]]
             reason = f"Dataset too small ({n} rows) for gradient boosting"
         # Logistic Regression: note that it works but may be slow with many OHE features
         if name in ("Logistic Regression", "Ridge Regression") and has_many_cats and n < 100:
-            reason = f"High-cardinality features with small dataset may cause convergence issues"
+            reason = "High-cardinality features with small dataset may cause convergence issues"
         result.append((name, reason))
 
     return result
@@ -140,7 +139,6 @@ def select_model_auto(
 
     # ── Build training data (80% as used by trainer) ──────────────────────────
     from sklearn.model_selection import train_test_split
-    from src.ml.preprocessing import safe_align
 
     prep_builder = PreprocessingBuilder()
     try:

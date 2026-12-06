@@ -2,8 +2,6 @@
 
 import numpy as np
 import pandas as pd
-import pytest
-from sklearn.pipeline import Pipeline
 
 from src.data.profiler import DatasetProfiler
 from src.ml.preprocessing import PreprocessingBuilder, safe_align
@@ -20,7 +18,6 @@ class TestPreprocessingBuilder:
     def test_no_data_leakage(self, binary_classification_df):
         """Preprocessor fitted only on training data, not full dataset."""
         from sklearn.model_selection import train_test_split
-        from sklearn.compose import ColumnTransformer
         profiler = DatasetProfiler()
         profile = profiler.profile(binary_classification_df, target_column="target")
         X = binary_classification_df.drop(columns=["target"])

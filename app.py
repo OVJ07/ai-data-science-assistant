@@ -9,9 +9,7 @@ import logging
 import sys
 import traceback
 from pathlib import Path
-from typing import Any, Dict, List, Optional
 
-import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -23,7 +21,6 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 
 # ── Lazy imports (after path setup) ─────────────────────────────────────────
 from config.settings import (
-    RANDOM_STATE,
     SUPPORTED_EMBEDDING_MODELS,
     EMBEDDING_MODEL,
     OLLAMA_EMBED_BASE_URL,
@@ -33,14 +30,12 @@ from config.settings import (
 )
 from src.data.loader import DataLoader
 from src.data.analyzer import DatasetAnalyzer
-from src.data.profiler import DatasetProfile
 from src.ml.model_factory import ModelFactory
 from src.ml.auto_selector import select_model_auto
-from src.ml.baseline import BaselineStrategy
 from src.ml.comparison import ModelComparator
 from src.ml.trainer import ModelTrainer
 from src.rag.query_generator import QueryGenerator
-from src.rag.recommendation import RecommendationEngine, SearchSpaceConfig
+from src.rag.recommendation import RecommendationEngine
 from src.rag.retriever import KnowledgeRetriever
 from src.rag.retriever_registry import (
     RetrieverRegistry,
@@ -648,7 +643,7 @@ with tab_benchmark:
 
         # Metric bar chart comparison
         bench_chart_data = []
-        for strat, rep in reports.items():
+        for _strat, rep in reports.items():
             if not rep.errors:
                 bench_chart_data.append({
                     "Strategy": rep.strategy_name,
@@ -701,7 +696,7 @@ with tab_multi_comp:
             m_res = multi_comp.run_comparison(
                 df=df,
                 profile=profile,
-                model_name=model_name if "model_name" in locals() and model_name else "Decision Tree",
+                model_name=st.session_state.get("selected_model") or "Decision Tree",
                 embedding_model=selected_emb_model,
                 exclude_columns=st.session_state.get("exclude_columns", []),
             )
@@ -1403,7 +1398,6 @@ if can_generate_report:
 
     report_html = st.session_state.get("report_html")
     if report_html:
-        import base64
         filename = f"ai_ds_report_{st.session_state.get('dataset_name', 'report').replace('.csv', '')}.html"
         st.download_button(
             label="Download HTML Report",

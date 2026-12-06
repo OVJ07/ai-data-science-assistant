@@ -6,7 +6,6 @@ The application works completely without an LLM API key.
 """
 
 import logging
-import os
 import time
 from urllib.parse import urlparse
 from abc import ABC, abstractmethod

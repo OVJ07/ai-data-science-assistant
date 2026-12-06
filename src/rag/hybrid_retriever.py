@@ -13,7 +13,6 @@ for full diagnostic transparency.
 """
 
 import logging
-import time
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
@@ -21,7 +20,6 @@ from config.settings import (
     HYBRID_DENSE_CANDIDATES,
     HYBRID_TFIDF_CANDIDATES,
     MAX_RETRIEVAL_DOCS,
-    MIN_RELEVANCE_SCORE,
     RRF_K,
 )
 from src.rag.retriever import KnowledgeRetriever, RetrievedDocument
@@ -254,7 +252,7 @@ class HybridRetriever:
 
         for query in queries:
             docs, diags = self.retrieve(query, top_k=top_k_per_query, min_score=0.0)
-            for doc, diag in zip(docs, diags):
+            for doc, diag in zip(docs, diags, strict=False):
                 if (
                     doc.doc_id not in seen_docs
                     or doc.relevance_score > seen_docs[doc.doc_id].relevance_score

@@ -10,7 +10,6 @@ Comprehensive end-to-end audit regression tests for RAG pipeline influence:
 """
 
 import numpy as np
-import pandas as pd
 import pytest
 
 from src.data.profiler import DatasetProfile, DatasetProfiler

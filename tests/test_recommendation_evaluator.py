@@ -10,7 +10,6 @@ from src.rag.recommendation import Recommendation, SearchSpaceConfig
 from src.rag.recommendation_evaluator import (
     RecommendationEvaluator,
     StrategyRecommendationReport,
-    SUPPORTED_PIPELINE_KEYS,
 )
 from src.rag.retriever import RetrievedDocument
 

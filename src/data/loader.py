@@ -11,7 +11,6 @@ from pathlib import Path
 from typing import Optional, Union
 
 import pandas as pd
-import numpy as np
 
 logger = logging.getLogger(__name__)
 

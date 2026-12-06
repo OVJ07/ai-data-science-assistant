@@ -8,7 +8,7 @@ GridSearchCV hyperparameter search, and prediction.
 import logging
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -207,7 +207,7 @@ class ModelTrainer:
 
                 # Extract CV score std for best params
                 best_idx = grid_search.best_index_
-                std_key = f"std_test_score"
+                std_key = "std_test_score"
                 if std_key in grid_search.cv_results_:
                     result.cv_score_std = float(grid_search.cv_results_[std_key][best_idx])
                 result.cv_results = {

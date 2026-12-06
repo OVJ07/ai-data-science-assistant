@@ -20,10 +20,10 @@ Evaluates:
 import logging
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional
 
 from src.data.profiler import DatasetProfile
-from src.rag.recommendation import Recommendation, RecommendationEngine, SearchSpaceConfig
+from src.rag.recommendation import Recommendation, SearchSpaceConfig
 from src.rag.retriever import RetrievedDocument
 
 logger = logging.getLogger(__name__)

@@ -29,9 +29,8 @@ from config.settings import (
     KNOWLEDGE_BASE_DIR,
     MAX_RETRIEVAL_DOCS,
     MIN_RELEVANCE_SCORE,
-    SUPPORTED_EMBEDDING_MODELS,
 )
-from src.rag.retriever import KnowledgeRetriever, RetrievedDocument, RetrievalTrace
+from src.rag.retriever import KnowledgeRetriever, RetrievedDocument
 
 logger = logging.getLogger(__name__)
 
@@ -243,11 +242,7 @@ class RetrieverRegistry:
 
     def _build_dense(self, force_rebuild: bool, started: float) -> RetrieverStatus:
         try:
-            from src.rag.dense_retriever import (
-                OllamaDenseRetriever,
-                OllamaUnavailableError,
-                ModelNotInstalledError,
-            )
+            from src.rag.dense_retriever import OllamaDenseRetriever
         except ImportError as exc:
             return RetrieverStatus(
                 strategy=STRATEGY_DENSE,

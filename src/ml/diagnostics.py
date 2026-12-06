@@ -10,12 +10,11 @@ from dataclasses import dataclass, field
 import hashlib
 import json
 import logging
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 
 from src.data.profiler import DatasetProfile
-from src.rag.retriever import RetrievedDocument
 
 logger = logging.getLogger(__name__)
 

@@ -1,6 +1,5 @@
 """tests/test_recommendation.py — Tests for the recommendation engine."""
 
-import pytest
 from src.data.profiler import DatasetProfiler
 from src.rag.retriever import KnowledgeRetriever
 from src.rag.recommendation import RecommendationEngine, Recommendation, SearchSpaceConfig
@@ -226,7 +225,7 @@ class TestRecommendationEngine:
         profile_bal = profiler.profile(binary_classification_df, target_column="target")
         qg_result_bal = qg.generate_queries(profile_bal, model_name="Logistic Regression", use_llm=False)
         recs_bal, docs_bal = engine.generate_recommendations(profile_bal, qg_result_bal.queries)
-        config_bal = engine.generate_search_space(
+        engine.generate_search_space(
             profile_bal, "Logistic Regression", recs_bal, docs_bal, is_rag_guided=True
         )
 

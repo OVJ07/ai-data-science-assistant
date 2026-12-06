@@ -161,7 +161,6 @@ class TestRRFAlgorithm:
         """Verify RRF score = sum(1/(k + rank)) across retrievers."""
         # Document appearing at rank 1 in TF-IDF and rank 2 in dense
         # with k=60 → rrf = 1/61 + 1/62
-        from src.rag.hybrid_retriever import HybridRetriever
         k = 60
         expected = 1 / (k + 1) + 1 / (k + 2)
         # We can compute this manually and verify via diagnostics
@@ -234,7 +233,7 @@ class TestHybridWhenDenseDown:
                 docs, diags = h.retrieve("class imbalance", top_k=3)
                 # If it returns something, it should be a valid list
                 assert isinstance(docs, list)
-            except Exception as exc:
+            except Exception:
                 # Explicitly raised exceptions are also acceptable as long as
                 # they are documented error types
                 pass

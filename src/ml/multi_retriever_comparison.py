@@ -23,12 +23,10 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
-import numpy as np
 import pandas as pd
 
 from config.settings import (
     EMBEDDING_MODEL,
-    MAX_ONE_HOT_CATEGORIES,
     RANDOM_STATE,
 )
 from src.data.profiler import DatasetProfile
@@ -42,7 +40,7 @@ from src.ml.trainer import ModelTrainer, TrainingResult
 from src.rag.dense_retriever import OllamaDenseRetriever
 from src.rag.hybrid_retriever import HybridRetriever
 from src.rag.query_generator import QueryGenerator
-from src.rag.recommendation import RecommendationEngine, SearchSpaceConfig
+from src.rag.recommendation import RecommendationEngine
 from src.rag.recommendation_evaluator import RecommendationEvaluator, StrategyRecommendationReport
 from src.rag.retriever import KnowledgeRetriever, RetrievedDocument
 

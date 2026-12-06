@@ -7,7 +7,7 @@ Feature names are preserved throughout via get_feature_names_out().
 """
 
 import logging
-from typing import Any, Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -16,12 +16,10 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import (
     LabelEncoder,
-    MinMaxScaler,
     OneHotEncoder,
     StandardScaler,
 )
 
-from config.settings import HIGH_CARDINALITY_THRESHOLD, MAX_ONE_HOT_CATEGORIES
 from src.data.profiler import DatasetProfile
 
 logger = logging.getLogger(__name__)
