@@ -19,7 +19,7 @@
   - **Hybrid RRF (Reciprocal Rank Fusion)**: Combines dense semantics with sparse lexical precision using standard RRF ($k=60$).
 - **Controlled, Honest Comparison**: Side-by-side evaluation of Baseline vs. RAG-guided models under identical train/test splits, random seeds, and evaluation metrics, backed by **MD5 configuration hashing** to prove whether RAG actually modified the pipeline.
 - **Explainable AI (XAI) with Grounded Mathematical Guardrails**: SHAP (TreeExplainer, LinearExplainer) with mathematical additivity verification ($\sum \phi_i \approx f(x) - E[f(x)]$) and LIME local surrogates.
-- **Hallucination-Proof LLM Synthesis**: Local LLMs (`qwen3.5-9b-fast:latest` via Ollama or OpenAI-compatible endpoints) explain SHAP outputs using retrieved literature without being able to invent numerical contributions. Includes full **deterministic fallback** if no LLM is configured.
+- **Hallucination-Resistant LLM Synthesis**: Local LLMs (`qwen3.5-9b-fast:latest` via Ollama or OpenAI-compatible endpoints) are prompted with verified SHAP outputs and retrieved literature under strict grounding rules, with raw SHAP values displayed alongside for verification. Includes a **deterministic fallback** when no LLM is configured.
 - **Interactive 16-Step Streamlit Interface**: Guided workflow from dataset upload to interactive EDA, benchmark comparisons, and exportable HTML audit reports.
 
 ---
@@ -231,7 +231,7 @@ ai-data-science-assistant/
 | **10–11** | **Training & Evaluation** | Leakage-free `Pipeline` cross-validation with `GridSearchCV`, confusion matrices, ROC/PR curves. |
 | **12** | **Baseline vs. RAG Audit** | Side-by-side comparison table, % delta improvements, and MD5 configuration hashes. |
 | **13–14**| **Global & Local XAI** | Summary feature importance bar charts, observation-level SHAP waterfall / force plots. |
-| **15** | **Grounded LLM Synthesis** | Hallucination-proof natural language explanation connecting local SHAP contributions to retrieved ML literature. |
+| **15** | **Grounded LLM Synthesis** | Hallucination-resistant natural language explanation connecting local SHAP contributions to retrieved ML literature (with raw SHAP values shown for verification). |
 | **16** | **Download Audit Report** | Export a standalone HTML session report detailing all data characteristics, configurations, and results. |
 
 ---
