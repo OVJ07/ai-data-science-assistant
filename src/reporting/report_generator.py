@@ -295,14 +295,14 @@ class ReportGenerator:
         if not (b and r):
             return ""
 
-        def fmt_metrics(metrics):
+        def fmt_metrics(metrics: Dict[str, Any]) -> str:
             return "".join(
                 f"<tr><td>{k.replace('_', ' ').title()}</td><td>{v:.4f}</td></tr>"
                 for k, v in metrics.items()
                 if isinstance(v, (int, float)) and v is not None and k != "confusion_matrix"
             )
 
-        def details(label, training):
+        def details(label: str, training: Any) -> str:
             cv = "N/A" if training.best_cv_score is None else f"{training.best_cv_score:.4f}"
             std = "N/A" if training.cv_score_std is None else f"{training.cv_score_std:.4f}"
             params = html.escape(str(training.best_params or "Default estimator parameters"))

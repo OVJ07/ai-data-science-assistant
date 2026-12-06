@@ -69,11 +69,11 @@ class XAIExplainer:
 
     def fit(
         self,
-        pipeline,
+        pipeline: Any,
         X_train: pd.DataFrame,
         feature_names: List[str],
         problem_type: str = "binary_classification",
-        label_encoder=None,
+        label_encoder: Any = None,
     ) -> None:
         """
         Fit the SHAP explainer on training data.
@@ -421,7 +421,7 @@ class XAIExplainer:
             X_transformed = X_transformed.toarray()
 
         if mode == "classification" and hasattr(self._pipeline, "predict_proba"):
-            def predict_fn(x):
+            def predict_fn(x: np.ndarray) -> np.ndarray:
                 # LIME passes numpy arrays; construct a temporary DataFrame
                 return self._model.predict_proba(x)
             exp = explainer.explain_instance(
@@ -429,7 +429,7 @@ class XAIExplainer:
                 num_samples=LIME_NUM_SAMPLES,
             )
         else:
-            def predict_fn(x):
+            def predict_fn(x: np.ndarray) -> np.ndarray:
                 return self._model.predict(x)
             exp = explainer.explain_instance(
                 X_transformed[0], predict_fn, num_features=LIME_NUM_FEATURES,

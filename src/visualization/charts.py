@@ -273,7 +273,7 @@ def plot_class_distribution(class_dist: Dict[str, int]) -> go.Figure:
     return fig
 
 
-def plot_retrieval_scores(docs) -> go.Figure:
+def plot_retrieval_scores(docs: List[Any]) -> go.Figure:
     """Bar chart of retrieved document relevance scores."""
     if not docs:
         return go.Figure()

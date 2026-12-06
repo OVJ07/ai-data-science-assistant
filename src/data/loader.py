@@ -8,7 +8,7 @@ Returns a raw DataFrame — irreversible column removal is never performed here.
 import io
 import logging
 from pathlib import Path
-from typing import Optional, Union
+from typing import IO, Any, Optional, Union
 
 import pandas as pd
 
@@ -49,7 +49,7 @@ class DataLoader:
         self._raw_df = df
         return df
 
-    def load_from_file_object(self, file_obj, filename: str = "upload.csv") -> pd.DataFrame:
+    def load_from_file_object(self, file_obj: IO[Any], filename: str = "upload.csv") -> pd.DataFrame:
         """Load CSV from a file-like object (supports Streamlit UploadedFile)."""
         self._source_name = filename
         suffix = Path(filename).suffix.lower()
