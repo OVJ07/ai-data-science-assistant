@@ -1,0 +1,12 @@
+dataset,source,rows,cols,problem_type,imbalanced,model,primary_metric,aux_metric,n_seeds,baseline_mean,baseline_std,strong_baseline_mean,strong_baseline_std,rag_mean,rag_std,delta_vs_baseline,delta_vs_strong,baseline_aux_mean,strong_aux_mean,rag_aux_mean
+Breast Cancer,sklearn:breast_cancer,569,31,binary_classification,False,Decision Tree,balanced_accuracy,roc_auc,5,0.9355,0.0171,0.9349,0.0242,0.9359,0.0198,0.0004,0.001,0.9348,0.9388,0.9437
+Wine,sklearn:wine,178,14,multiclass_classification,False,Decision Tree,balanced_accuracy,roc_auc,5,0.9254,0.0154,0.9443,0.0377,0.9273,0.0268,0.0019,-0.017,0.9424,0.9578,0.948
+Iris,sklearn:iris,150,5,multiclass_classification,False,Decision Tree,balanced_accuracy,roc_auc,5,0.9467,0.0298,0.94,0.0279,0.94,0.0279,-0.0067,0.0,0.964,0.969,0.969
+Digits,sklearn:digits,1797,65,multiclass_classification,False,Logistic Regression,balanced_accuracy,roc_auc,5,0.9682,0.005,0.9688,0.0056,0.9682,0.005,0.0,-0.0006,0.9991,0.9991,0.9991
+Diabetes,sklearn:diabetes,442,11,regression,False,Decision Tree Regressor,rmse,r2,5,65.8137,5.4619,65.6262,5.9384,65.6262,5.9384,-0.1875,0.0,0.183,0.1865,0.1865
+California Housing,sklearn:california_housing,3000,9,regression,False,Decision Tree Regressor,rmse,r2,5,0.7306,0.0318,0.7078,0.0217,0.7078,0.0217,-0.0227,0.0,0.5983,0.6216,0.6216
+German Credit,OpenML:31,1000,21,binary_classification,False,Decision Tree,balanced_accuracy,roc_auc,5,0.6274,0.0438,0.6181,0.0359,0.6326,0.0292,0.0052,0.0145,0.6682,0.6781,0.6949
+Pima Diabetes,OpenML:37,768,9,binary_classification,False,Decision Tree,balanced_accuracy,roc_auc,5,0.7136,0.0637,0.7185,0.0736,0.717,0.0673,0.0034,-0.0015,0.781,0.7899,0.7758
+Titanic,local:titanic.csv,887,8,binary_classification,False,Decision Tree,balanced_accuracy,roc_auc,5,0.7954,0.0282,0.7799,0.0469,0.7799,0.0469,-0.0155,0.0,0.8148,0.8235,0.8235
+Adult Census,local:adult.csv,32561,15,binary_classification,False,Decision Tree,balanced_accuracy,roc_auc,5,0.7658,0.009,0.7698,0.0148,0.7698,0.0148,0.004,0.0,0.897,0.9001,0.9001
+Bank Marketing,local:marketing-data.csv,45211,17,binary_classification,True,Decision Tree,balanced_accuracy,roc_auc,5,0.6874,0.0188,0.8339,0.0041,0.8339,0.0041,0.1465,0.0,0.8355,0.8776,0.8776

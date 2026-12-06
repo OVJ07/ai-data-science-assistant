@@ -129,7 +129,7 @@ def load_builtin_benchmark_datasets() -> List[BenchmarkDataset]:
             loader_fn=load_digits,
             target_name="target",
             problem_hint="classification",
-            default_model="Random Forest",
+            default_model="Logistic Regression",
             source="sklearn:digits",
         ),
         _from_sklearn_bunch(
