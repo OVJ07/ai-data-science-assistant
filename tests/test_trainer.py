@@ -363,3 +363,18 @@ class TestEvaluationMetrics:
         assert "mean" in summary["baseline"]["accuracy"]
         assert "std" in summary["baseline"]["accuracy"]
         assert summary["baseline"]["accuracy"]["n"] == 3
+
+    def test_strong_baseline_includes_class_weight_and_balanced_scoring(self):
+        from src.ml.baseline import StrongBaselineStrategy
+
+        sb = StrongBaselineStrategy()
+        cfg = sb.get_config(
+            model_name="Decision Tree",
+            problem_type="binary_classification",
+            is_imbalanced=True,
+            has_high_cardinality=True,
+        )
+        assert cfg["cv_scoring"] == "balanced_accuracy"
+        assert cfg["max_ohe_categories"] == 15
+        assert cfg["param_grid"]["classifier__class_weight"] == [None, "balanced"]
+        assert "gini" in cfg["param_grid"]["classifier__criterion"]
