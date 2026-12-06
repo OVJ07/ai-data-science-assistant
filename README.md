@@ -64,7 +64,7 @@ flowchart TD
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/ai-data-science-assistant.git
+git clone https://github.com/OVJ07/ai-data-science-assistant.git
 cd ai-data-science-assistant
 ```
 
