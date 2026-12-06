@@ -10,6 +10,12 @@
 
 ---
 
+## Live Demo
+
+- **Streamlit Community Cloud**: *Deployment pending — see [Deployment Guide](#quick-start-guide) or deploy `app.py` directly from `OVJ07/ai-data-science-assistant` (`main` branch). Runs out-of-the-box in offline TF-IDF + deterministic explanation mode without requiring Ollama.*
+
+---
+
 ## Key Highlights
 
 - **Dynamic RAG-Guided Search Spaces**: Instead of arbitrary hyperparameter tuning grids, the system extracts dataset characteristics (missingness, class imbalance, high-cardinality, sample size) and retrieves grounded algorithmic guidance to construct targeted search spaces.
