@@ -147,7 +147,15 @@ LLM_ALLOW_REMOTE_DATA=true
 
 > **Note on Remote Data**: When using remote cloud providers (OpenAI, Google Gemini, Groq, etc.), set `LLM_ALLOW_REMOTE_DATA=true` so the query generator has permission to use dataset-derived metadata for retrieval enhancement.
 
-### 5. Launch the Streamlit App
+### 5. (Optional) Download Sample Datasets
+
+The `datasets/` folder is gitignored to keep the repository lightweight. To fetch the sample benchmark datasets (Titanic, Adult Census, Bank Marketing) locally:
+
+```bash
+python scripts/download_datasets.py
+```
+
+### 6. Launch the Streamlit App
 
 ```bash
 streamlit run app.py
@@ -180,7 +188,8 @@ ai-data-science-assistant/
 ├── app.py                          # 16-section interactive Streamlit dashboard
 ├── config/
 │   └── settings.py                 # Central system configuration & defaults
-├── datasets/                       # Sample benchmark datasets (Titanic, Adult, Marketing)
+├── scripts/
+│   └── download_datasets.py        # Fetches sample public datasets into datasets/
 ├── knowledge_base/                 # Curated Markdown knowledge base on ML theory & techniques
 │   ├── categorical_encoding.md     # Encoding strategies & cardinality management
 │   ├── class_imbalance.md          # Loss reweighting, thresholding, resampling
