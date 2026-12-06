@@ -94,6 +94,7 @@ class ModelComparator:
         numerical_imputer_strategy: str = "median",
         categorical_imputer_strategy: str = "most_frequent",
         align_cv_scoring: bool = True,
+        random_state: Optional[int] = None,
     ) -> ComparisonResult:
         """
         Run baseline and RAG-guided training on the same data.
@@ -107,14 +108,18 @@ class ModelComparator:
         align_cv_scoring : bool (default True)
             Enforces identical primary CV evaluation metric between baseline and RAG
             to eliminate confounding metric mismatches.
+        random_state : int, optional
+            Random seed for train/test split, CV folds, and estimator initialization.
         """
-        from config.settings import MAX_ONE_HOT_CATEGORIES, RANDOM_STATE
+        from config.settings import RANDOM_STATE
+
+        seed = RANDOM_STATE if random_state is None else random_state
 
         result = ComparisonResult(
             model_name=model_name,
             problem_type=profile.problem_type or "unknown",
             comparison_timestamp=datetime.datetime.now().isoformat(),
-            random_state_used=RANDOM_STATE,
+            random_state_used=seed,
             dataset_fingerprint=DatasetFingerprint.from_profile(profile).fingerprint_hash,
         )
 
@@ -178,6 +183,7 @@ class ModelComparator:
             categorical_imputer_strategy=baseline_cat_imputer,
             exclude_columns=exclude_columns,
             is_rag_guided=False,
+            random_state=seed,
         )
 
         # ── RAG-guided training (fresh trainer) ───────────────────────────────
@@ -195,6 +201,7 @@ class ModelComparator:
             exclude_columns=exclude_columns,
             is_rag_guided=True,
             max_ohe_categories=rag_max_ohe,
+            random_state=seed,
         )
 
         # Report what GridSearchCV actually evaluated, not merely the size of
@@ -208,6 +215,54 @@ class ModelComparator:
         self._compute_differences(result)
 
         return result
+
+    def compare_seeds(
+        self,
+        df: pd.DataFrame,
+        profile: DatasetProfile,
+        model_name: str,
+        rag_search_config: SearchSpaceConfig,
+        seeds: List[int] = (42, 0, 1, 2, 3),
+        exclude_columns: Optional[List[str]] = None,
+        align_cv_scoring: bool = True,
+    ) -> Dict[str, Any]:
+        """Run baseline-vs-RAG comparison across multiple random seeds and compute mean ± std."""
+        runs = [
+            self.compare(
+                df=df,
+                profile=profile,
+                model_name=model_name,
+                rag_search_config=rag_search_config,
+                exclude_columns=exclude_columns,
+                align_cv_scoring=align_cv_scoring,
+                random_state=int(s),
+            )
+            for s in seeds
+        ]
+        summary: Dict[str, Any] = {
+            "seeds": list(seeds),
+            "runs": runs,
+            "baseline": {},
+            "rag": {},
+        }
+        for arm_name, attr in (("baseline", "baseline_result"), ("rag", "rag_result")):
+            metric_lists: Dict[str, List[float]] = {}
+            for run in runs:
+                res = getattr(run, attr)
+                if not (res and res.is_successful()):
+                    continue
+                for k, v in res.test_metrics.items():
+                    if isinstance(v, (int, float)) and v is not None and k != "confusion_matrix":
+                        metric_lists.setdefault(k, []).append(float(v))
+            summary[arm_name] = {
+                k: {
+                    "mean": float(np.mean(vals)),
+                    "std": float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0,
+                    "n": len(vals),
+                }
+                for k, vals in metric_lists.items()
+            }
+        return summary
 
     @staticmethod
     def _compare_predictions(result: ComparisonResult) -> None:

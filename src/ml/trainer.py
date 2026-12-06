@@ -99,6 +99,7 @@ class ModelTrainer:
         test_size: float = TEST_SIZE,
         is_rag_guided: bool = False,
         max_ohe_categories: Optional[int] = None,
+        random_state: int = RANDOM_STATE,
     ) -> TrainingResult:
         """
         Full training workflow:
@@ -139,7 +140,7 @@ class ModelTrainer:
                 X_df,
                 y_aligned,
                 test_size=test_size,
-                random_state=RANDOM_STATE,
+                random_state=random_state,
                 stratify=stratify,
             )
 
@@ -163,7 +164,7 @@ class ModelTrainer:
             )
 
             # ── Create model ──────────────────────────────────────────────────
-            estimator = ModelFactory.create(model_name)
+            estimator = ModelFactory.create(model_name, random_state=random_state)
             step_name = ModelFactory.get_step_name(model_name)
 
             pipeline = Pipeline(steps=[
@@ -184,7 +185,7 @@ class ModelTrainer:
 
             if validated_grid:
                 cv_splitter = self._get_cv_splitter(
-                    profile.problem_type, use_stratified, y_train_array
+                    profile.problem_type, use_stratified, y_train_array, random_state=random_state
                 )
 
                 grid_search = GridSearchCV(
@@ -284,6 +285,7 @@ class ModelTrainer:
         problem_type: Optional[str],
         use_stratified: bool,
         y_train: np.ndarray,
+        random_state: int = RANDOM_STATE,
     ):
         """Return the appropriate CV splitter for the problem type."""
         if use_stratified and "classification" in (problem_type or ""):
@@ -293,7 +295,7 @@ class ModelTrainer:
             min_count = min(counts.values())
             if min_count >= CV_FOLDS:
                 return StratifiedKFold(
-                    n_splits=CV_FOLDS, shuffle=True, random_state=RANDOM_STATE
+                    n_splits=CV_FOLDS, shuffle=True, random_state=random_state
                 )
             else:
                 # Reduce folds if class count is too small
@@ -304,9 +306,9 @@ class ModelTrainer:
                     safe_folds,
                 )
                 return StratifiedKFold(
-                    n_splits=safe_folds, shuffle=True, random_state=RANDOM_STATE
+                    n_splits=safe_folds, shuffle=True, random_state=random_state
                 )
-        return KFold(n_splits=CV_FOLDS, shuffle=True, random_state=RANDOM_STATE)
+        return KFold(n_splits=CV_FOLDS, shuffle=True, random_state=random_state)
 
 
 def _count_combinations(param_grid: Dict[str, List[Any]]) -> int:

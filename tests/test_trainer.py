@@ -338,3 +338,28 @@ class TestEvaluationMetrics:
         ])
         cont_metrics = evaluate_classification(y_true, y_pred, cont_proba, is_binary=True)
         assert cont_metrics["roc_auc"] != pytest.approx(cont_metrics["balanced_accuracy"])
+
+    def test_compare_seeds_computes_mean_and_std(self, binary_classification_df):
+        profile = DatasetProfiler().profile(binary_classification_df, target_column="target")
+        comparator = ModelComparator()
+        config = SearchSpaceConfig(
+            model_name="Decision Tree",
+            param_grid={"classifier__max_depth": [3, 5]},
+            cv_scoring="f1_weighted",
+            use_stratified=True,
+            is_rag_guided=True,
+        )
+        summary = comparator.compare_seeds(
+            df=binary_classification_df,
+            profile=profile,
+            model_name="Decision Tree",
+            rag_search_config=config,
+            seeds=[42, 7, 13],
+        )
+        assert len(summary["runs"]) == 3
+        assert summary["runs"][0].random_state_used == 42
+        assert summary["runs"][1].random_state_used == 7
+        assert "accuracy" in summary["baseline"]
+        assert "mean" in summary["baseline"]["accuracy"]
+        assert "std" in summary["baseline"]["accuracy"]
+        assert summary["baseline"]["accuracy"]["n"] == 3
