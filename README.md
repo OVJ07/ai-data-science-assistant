@@ -12,7 +12,8 @@
 
 ## Live Demo
 
-- **Streamlit Community Cloud**: *Deployment pending — see [Deployment Guide](#quick-start-guide) or deploy `app.py` directly from `OVJ07/ai-data-science-assistant` (`main` branch). Runs out-of-the-box in offline TF-IDF + deterministic explanation mode without requiring Ollama.*
+- **Streamlit Community Cloud**: https://ovj07-ai-data-science-assistant-app-n0wwfr.streamlit.app/ 
+*As the app is deployed on free version, it has some limitations in the size of dataset it can process. Please use smaller datasets.*
 
 ---
 
@@ -244,11 +245,9 @@ ai-data-science-assistant/
 
 ## Screenshots
 
-> Add the 3 PNG captures to `docs/screenshots/` (see `docs/screenshots/README.md` for capture instructions) and uncomment the image links below:
->
-> `![RAG Retrieval Benchmark](docs/screenshots/01_rag_retrieval_benchmark.png)`  
-> `![Baseline vs RAG Comparison](docs/screenshots/02_baseline_vs_rag_comparison.png)`  
-> `![XAI Grounded Explanation](docs/screenshots/03_xai_grounded_explanation.png)`
+> ![RAG Retrieval Benchmark](docs/screenshots/01_rag_retrieval_benchmark.png)
+> ![Baseline vs RAG Comparison](docs/screenshots/02_baseline_vs_rag_comparison.png)  
+> ![XAI Grounded Explanation](docs/screenshots/03_xai_grounded_explanation.png)
 
 ---
 
