@@ -57,7 +57,14 @@ coverage.xml
 # Logs
 *.log
 
+# Ruff cache
+.ruff_cache/
+
+# Results output
+results/
+
 datasets/
+interview-prep/
 # Agent metadata and caches
 .agents/
 .claude/
